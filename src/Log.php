@@ -40,6 +40,7 @@ class Log extends Model
         'code',
         'file',
         'level',
+        'line',
         'message',
         'server',
         'trace',
