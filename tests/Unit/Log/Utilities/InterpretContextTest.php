@@ -13,7 +13,7 @@ class InterpretContextTest extends TestCase
     public function testHandlesExceptions(): void
     {
         $exception = new ErrorException(
-            message: fake()->text(5000),
+            message: str_repeat('blah1', 1000),
             code: 123,
             filename: 'My file',
             line: 321,
