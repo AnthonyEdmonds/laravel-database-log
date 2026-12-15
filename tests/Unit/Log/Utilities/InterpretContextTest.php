@@ -28,7 +28,7 @@ class InterpretContextTest extends TestCase
         $this->assertEquals('My file', $log->file);
         $this->assertEquals(321, $log->line);
         $this->assertEquals(
-            Str::limit($exception->getMessage(), 1000, '')
+            Str::limit($exception->getMessage(), 1000)
             . "\n"
             . $exception->getTraceAsString(),
             $log->trace,
