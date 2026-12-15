@@ -158,10 +158,9 @@ class Log extends Model
         $this->file = $exception->getFile();
         $this->line = $exception->getLine();
 
-        $message = Str::limit($exception->getMessage(), 1000, '');
-
-        $this->trace = Str::of($exception->getTraceAsString())
-            ->prepend($message, "\n")
+        $this->trace = Str::of($exception->getMessage())
+            ->limit(1000)
+            ->append("\n", $exception->getTraceAsString())
             ->toString();
     }
 }
