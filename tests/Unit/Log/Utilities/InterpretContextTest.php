@@ -6,6 +6,7 @@ use AnthonyEdmonds\LaravelDatabaseLog\Log;
 use AnthonyEdmonds\LaravelDatabaseLog\Tests\TestCase;
 use ErrorException;
 use Illuminate\Support\Str;
+use ReflectionProperty;
 
 class InterpretContextTest extends TestCase
 {
@@ -32,5 +33,20 @@ class InterpretContextTest extends TestCase
             . $exception->getTraceAsString(),
             $log->trace,
         );
+    }
+
+    public function testCodeNullWhenNotInt(): void
+    {
+        $exception = new ErrorException();
+
+        $property = new ReflectionProperty($exception, 'code');
+        $property->setValue($exception, '23000');
+
+        $log = new Log();
+        $log->interpretContext([
+            'exception' => $exception,
+        ]);
+
+        $this->assertNull($log->code);
     }
 }
