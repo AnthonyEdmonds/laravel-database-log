@@ -5,12 +5,14 @@ namespace AnthonyEdmonds\LaravelDatabaseLog\Tests\Unit\Log\Utilities;
 use AnthonyEdmonds\LaravelDatabaseLog\Log;
 use AnthonyEdmonds\LaravelDatabaseLog\Tests\TestCase;
 use ErrorException;
+use Illuminate\Support\Str;
 
 class InterpretContextTest extends TestCase
 {
     public function testHandlesExceptions(): void
     {
         $exception = new ErrorException(
+            message: fake()->text(5000),
             code: 123,
             filename: 'My file',
             line: 321,
@@ -24,6 +26,11 @@ class InterpretContextTest extends TestCase
         $this->assertEquals(123, $log->code);
         $this->assertEquals('My file', $log->file);
         $this->assertEquals(321, $log->line);
-        $this->assertNotEmpty($log->trace);
+        $this->assertEquals(
+            Str::limit($exception->getMessage(), 1000, '')
+            . "\n"
+            . $exception->getTraceAsString(),
+            $log->trace,
+        );
     }
 }
